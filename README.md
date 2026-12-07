@@ -1,13 +1,11 @@
 # Kubernetes-Based PostgreSQL Database Platform
 
 ## Project Overview
-
 This project demonstrates deploying and managing a three-instance PostgreSQL cluster on a local Kubernetes environment using CloudNativePG.
 
 The cluster consists of one primary and two replicas. The project covers PostgreSQL deployment, persistent storage, streaming replication, planned primary promotion, and logical backup and restore.
 
 ## Technology Stack
-
 - macOS (Apple Silicon)
 - Colima
 - Docker
@@ -56,13 +54,9 @@ The cluster consists of one primary and two replicas. The project covers Postgre
 - Verified the restored table data.
 
 ## Scope and Limitations
-
 This project runs on a single-node Kind Kubernetes cluster. Although PostgreSQL has three instances, this does not provide Kubernetes node-level high availability or multi-node failure protection.
 
-A planned primary promotion was tested manually. Automatic failover testing has not yet been completed.
-
 ## Future Enhancements
-
 - Integrate physical backups and WAL archiving.
 - Implement point-in-time recovery (PITR).
 - Explore pgBackRest and the CloudNativePG Barman Cloud Plugin.
