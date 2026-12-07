@@ -1,0 +1,7 @@
+#DB backup files
+/backups/
+*.dump
+*.backup
+
+#macOS files
+.DS_Store
