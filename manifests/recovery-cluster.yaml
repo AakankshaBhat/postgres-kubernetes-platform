@@ -1,0 +1,27 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: postgres-recovery
+  namespace: default
+spec:
+  instances: 1
+
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie
+
+  bootstrap:
+    recovery:
+      source: source
+      recoveryTarget:
+        backupID: "20261214T113921"
+
+  externalClusters:
+    - name: source
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: postgres-backup-store
+          serverName: postgres-platform
+
+  storage:
+    storageClass: standard
+    size: 2Gi

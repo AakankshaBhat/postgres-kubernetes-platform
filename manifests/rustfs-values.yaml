@@ -1,0 +1,25 @@
+mode:
+  standalone:
+    enabled: true
+  distributed:
+    enabled: false
+
+replicaCount: 1
+
+storageclass:
+  name: standard
+
+secret:
+  existingSecret: rustfs-credentials
+  allowInsecureDefaults: false
+
+ingress:
+  enabled: false
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

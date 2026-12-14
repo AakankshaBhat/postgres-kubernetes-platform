@@ -3,5 +3,8 @@
 *.dump
 *.backup
 
+# Historical cluster snapshots
+/cluster-before-barman.yaml
+
 #macOS files
 .DS_Store
